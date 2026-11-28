@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan de negocio en una tarde (Ecuador y LATAM) — Canvas, FODA y Flujo 12m</title>
+  <meta name="description" content="Herramienta web estática para construir un plan de negocio completo en una tarde: Business Model Canvas, FODA con estrategias cruzadas FO/FA/DO/DA, perfiles tributarios/laborales de Ecuador y LATAM, presupuesto de arranque, punto de equilibrio, flujo de caja a 12 meses, VAN/TIR y escenarios.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="disclaimer-bar" role="note">
+    <div class="container disclaimer-inner">
+      <span><strong>Aviso:</strong> Herramienta educativa. No es asesoría financiera.</span>
+      <span id="estado-guardado" class="save-status no-print" aria-live="polite">Cargando...</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <h1>Plan de negocio en una tarde</h1>
+          <span class="region-tag">Ecuador y LATAM</span>
+          <span id="badge-ficticio-top" class="ficticio-badge">EJEMPLO FICTICIO</span>
+        </div>
+        <p class="brand-sub">Canvas editable · FODA cruzado (FO/FA/DO/DA) · Perfiles tributarios 2026 · Punto de equilibrio, Flujo 12 m, VAN/TIR y Escenarios</p>
+      </div>
+
+      <div class="toolbar no-print" role="toolbar" aria-label="Acciones del plan de negocio">
+        <button type="button" id="btn-export-pdf" class="btn btn-primary">Exportar PDF</button>
+        <button type="button" id="btn-export-json" class="btn">Exportar JSON</button>
+        <label class="btn btn-file" for="inp-import-json">
+          Importar JSON
+          <input type="file" id="inp-import-json" accept="application/json,.json" class="sr-only">
+        </label>
+        <button type="button" id="btn-cargar-ejemplo" class="btn">Ejemplo ficticio</button>
+        <button type="button" id="btn-nuevo-blanco" class="btn">Nuevo en blanco</button>
+        <button type="button" id="btn-tema" class="btn" aria-pressed="false">Modo oscuro</button>
+      </div>
+    </div>
+
+    <nav class="section-nav no-print" aria-label="Secciones del plan de negocio">
+      <div class="container nav-pills">
+        <a href="#sec-proyecto">Proyecto</a>
+        <a href="#sec-perfil">1. Perfil tributario y nómina</a>
+        <a href="#sec-canvas">2. Business Model Canvas</a>
+        <a href="#sec-foda">3. FODA y estrategias cruzadas</a>
+        <a href="#sec-finanzas">4. Arranque, equilibrio y flujo 12 m</a>
+        <a href="#sec-escenarios">5. Escenarios</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <aside id="banner-ficticio" class="ficticio-banner" role="status">
+      <strong>Ejemplo precargado 100 % FICTICIO:</strong>
+      Los textos y cifras iniciales (<em>Café Sierra Viva</em>) son un caso ilustrativo inventado con fines educativos. No corresponden a ninguna empresa real. Puedes editar cualquier celda o pulsar <em>Nuevo en blanco</em> para empezar desde cero.
+    </aside>
+
+    <!-- METADATOS DEL PROYECTO -->
+    <section id="sec-proyecto" class="card section-block" aria-labelledby="h-proyecto">
+      <div class="section-head">
+        <h2 id="h-proyecto">Ficha del proyecto</h2>
+        <p>Define el nombre, alcance geográfico y unidad de venta base que guiarán las proyecciones.</p>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="inp-nombre-proyecto">Nombre del negocio o iniciativa</label>
+          <input type="text" id="inp-nombre-proyecto" placeholder="Ej.: Mi Emprendimiento">
+        </div>
+        <div class="field">
+          <label for="inp-ciudad-proyecto">Ciudad y país de operación</label>
+          <input type="text" id="inp-ciudad-proyecto" placeholder="Ej.: Quito, Ecuador">
+        </div>
+        <div class="field field-span-2">
+          <label for="inp-subtitulo-proyecto">Resumen ejecutivo breve</label>
+          <input type="text" id="inp-subtitulo-proyecto" placeholder="¿Qué vendes, a quién y cuál es el problema que resuelves?">
+        </div>
+        <div class="field field-span-2">
+          <label for="inp-producto-unidad">Unidad de venta principal (base para precio, costo variable y punto de equilibrio)</label>
+          <input type="text" id="inp-producto-unidad" placeholder="Ej.: Suscripción mensual, unidad de producto, hora de consultoría">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: PERFIL TRIBUTARIO Y LABORAL + NÓMINA -->
+    <section id="sec-perfil" class="card section-block" aria-labelledby="h-perfil">
+      <div class="section-head">
+        <h2 id="h-perfil">1. Perfil tributario y laboral (Ecuador y LATAM)</h2>
+        <p>Selecciona un preset con normativa pública verificada (corte 2026) o ajusta cualquier parámetro manualmente. La carga patronal impacta directamente el costo fijo de nómina.</p>
+      </div>
+
+      <div class="profile-grid">
+        <div class="field field-span-2">
+          <label for="sel-perfil">Preset de jurisdicción</label>
+          <select id="sel-perfil"></select>
+        </div>
+        <div class="field">
+          <label for="inp-moneda">Moneda (código)</label>
+          <input type="text" id="inp-moneda" maxlength="6">
+        </div>
+        <div class="field">
+          <label for="inp-iva" id="lbl-iva">IVA / Impuesto general (%)</label>
+          <input type="number" id="inp-iva" step="0.01" min="0" max="100">
+        </div>
+        <div class="field">
+          <label for="inp-salario-minimo" id="lbl-salario-minimo">Salario mínimo de referencia</label>
+          <input type="number" id="inp-salario-minimo" step="0.01" min="0">
+        </div>
+        <div class="field">
+          <label for="inp-aporte-patronal" id="lbl-aporte-patronal">Carga patronal (%)</label>
+          <input type="number" id="inp-aporte-patronal" step="0.01" min="0" max="100">
+        </div>
+        <div class="field">
+          <label for="inp-aporte-personal" id="lbl-aporte-personal">Aporte personal trabajador (% — informativo)</label>
+          <input type="number" id="inp-aporte-personal" step="0.01" min="0" max="100">
+        </div>
+        <div class="field">
+          <label for="inp-tasa-descuento">Tasa de descuento anual efectiva para VAN (% EA)</label>
+          <input type="number" id="inp-tasa-descuento" step="0.01" min="0" max="200">
+        </div>
+      </div>
+
+      <div id="notas-perfil" class="sources-box"></div>
+
+      <div class="subsection">
+        <div class="subsection-head">
+          <div>
+            <h3>Nómina mensual con carga patronal</h3>
+            <p class="muted">Cada nuevo puesto se inicializa con el salario mínimo del perfil seleccionado y aplica automáticamente la carga patronal.</p>
+          </div>
+          <button type="button" id="btn-add-nomina" class="btn btn-sm no-print">+ Agregar puesto (salario mínimo)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Detalle de nómina mensual y cálculo de carga patronal</caption>
+            <thead>
+              <tr>
+                <th scope="col">Puesto / Rol</th>
+                <th scope="col" class="num-col">Personas</th>
+                <th scope="col" class="num-col">Sueldo bruto mensual</th>
+                <th scope="col" class="num-col">Carga patronal</th>
+                <th scope="col" class="num-col">Costo empleador</th>
+                <th scope="col" class="action-col no-print"><span class="sr-only">Eliminar</span></th>
+              </tr>
+            </thead>
+            <tbody id="tbody-nomina"></tbody>
+          </table>
+        </div>
+        <div id="resumen-nomina" class="summary-strip"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: BUSINESS MODEL CANVAS -->
+    <section id="sec-canvas" class="card section-block page-break-before" aria-labelledby="h-canvas">
+      <div class="section-head">
+        <h2 id="h-canvas">2. Business Model Canvas</h2>
+        <p>Edita los 9 bloques de tu modelo de negocio en una sola vista. Todos los cambios se guardan automáticamente en este navegador.</p>
+      </div>
+      <div id="canvas-grid" class="canvas-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 3: FODA Y MATRIZ DE ESTRATEGIAS CRUZADAS -->
+    <section id="sec-foda" class="card section-block page-break-before" aria-labelledby="h-foda">
+      <div class="section-head">
+        <h2 id="h-foda">3. Análisis FODA y matriz de estrategias cruzadas (FO / FA / DO / DA)</h2>
+        <p>Primero diagnostica factores internos (Fortalezas y Debilidades) y externos (Oportunidades y Amenazas); luego traduce ese diagnóstico en decisiones concretas en la matriz cruzada.</p>
+      </div>
+
+      <h3 class="sub-heading">Diagnóstico FODA</h3>
+      <div id="foda-grid" class="quad-grid"></div>
+
+      <h3 class="sub-heading">Matriz de estrategias cruzadas (TOWS)</h3>
+      <div id="estrategias-grid" class="quad-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 4: PRESUPUESTO DE ARRANQUE, PUNTO DE EQUILIBRIO Y FLUJO 12 MESES -->
+    <section id="sec-finanzas" class="card section-block page-break-before" aria-labelledby="h-finanzas">
+      <div class="section-head">
+        <h2 id="h-finanzas">4. Presupuesto de arranque, punto de equilibrio y flujo de caja (12 meses)</h2>
+        <p>El flujo operativo se calcula sobre valores <strong>netos sin IVA</strong> para no distorsionar márgenes ni VAN; el IVA neto por liquidar se reporta de forma separada en la última columna.</p>
+      </div>
+
+      <div class="finance-top-grid">
+        <!-- Presupuesto de arranque -->
+        <div class="subcard">
+          <div class="subsection-head">
+            <h3>Presupuesto de arranque (Inversión inicial I₀)</h3>
+            <button type="button" id="btn-add-arranque" class="btn btn-sm no-print">+ Rubro</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">Rubros del presupuesto de arranque e inversión inicial</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Concepto</th>
+                  <th scope="col" class="num-col">Monto</th>
+                  <th scope="col" class="action-col no-print"><span class="sr-only">Eliminar</span></th>
+                </tr>
+              </thead>
+              <tbody id="tbody-arranque"></tbody>
+              <tfoot>
+                <tr>
+                  <th>Total inversión inicial (I₀)</th>
+                  <th class="num-col tabular" id="total-arranque">—</th>
+                  <th class="no-print"></th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Costos fijos operativos + Economía unitaria -->
+        <div class="subcard">
+          <div class="subsection-head">
+            <h3>Costos fijos operativos mensuales (sin nómina)</h3>
+            <button type="button" id="btn-add-cf" class="btn btn-sm no-print">+ Gasto fijo</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">Costos fijos operativos mensuales adicionales a la nómina</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Concepto</th>
+                  <th scope="col" class="num-col">Monto / mes</th>
+                  <th scope="col" class="action-col no-print"><span class="sr-only">Eliminar</span></th>
+                </tr>
+              </thead>
+              <tbody id="tbody-costos-fijos"></tbody>
+              <tfoot>
+                <tr>
+                  <th>Subtotal fijos operativos</th>
+                  <th class="num-col tabular" id="total-cf-operativos">—</th>
+                  <th class="no-print"></th>
+                </tr>
+                <tr class="highlight-row">
+                  <th>Total costos fijos / mes (incl. nómina patronal)</th>
+                  <th class="num-col tabular" id="total-cf-global">—</th>
+                  <th class="no-print"></th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Economía unitaria y Punto de equilibrio -->
+      <div class="subsection">
+        <h3>Economía unitaria y punto de equilibrio mensual</h3>
+        <div class="unit-econ-row">
+          <div class="field">
+            <label for="inp-precio-unitario">Precio unitario neto (sin IVA)</label>
+            <input type="number" id="inp-precio-unitario" step="0.01" min="0">
+            <small id="pvp-con-iva" class="field-help"></small>
+          </div>
+          <div class="field">
+            <label for="inp-costo-variable">Costo variable unitario (neto sin IVA)</label>
+            <input type="number" id="inp-costo-variable" step="0.01" min="0">
+            <small class="field-help">Insumos, empaque, logística variable o comisiones por venta.</small>
+          </div>
+        </div>
+
+        <div id="kpi-punto-equilibrio" class="kpi-grid"></div>
+        <div id="chart-equilibrio" class="chart-card"></div>
+      </div>
+
+      <!-- Flujo de caja 12 meses -->
+      <div class="subsection page-break-before">
+        <div class="subsection-head wrap-head">
+          <div>
+            <h3>Flujo de caja proyectado a 12 meses + VAN y TIR simples</h3>
+            <p id="nota-escenario-flujo" class="muted"></p>
+          </div>
+          <div class="segmented no-print" role="group" aria-label="Seleccionar escenario para inspeccionar flujo">
+            <button type="button" class="seg-btn" data-ver-escenario="pesimista" aria-pressed="false">Pesimista</button>
+            <button type="button" class="seg-btn is-active" data-ver-escenario="base" aria-pressed="true">Base</button>
+            <button type="button" class="seg-btn" data-ver-escenario="optimista" aria-pressed="false">Optimista</button>
+          </div>
+        </div>
+
+        <div class="rampa-bar no-print">
+          <span class="rampa-title">Asistente rápido de volumen (escenario Base):</span>
+          <label>Unidades Mes 1 <input type="number" id="inp-rampa-inicial" step="1" min="0"></label>
+          <label>Crecimiento mensual (%) <input type="number" id="inp-rampa-crecimiento" step="0.5" min="-50" max="200"></label>
+          <button type="button" id="btn-aplicar-rampa" class="btn btn-sm">Aplicar a 12 meses</button>
+        </div>
+
+        <div id="kpi-evaluacion-financiera" class="kpi-grid kpi-grid-5"></div>
+        <div id="chart-flujo" class="chart-card"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Flujo de caja proyectado mes a mes durante 12 meses</caption>
+            <thead>
+              <tr>
+                <th scope="col">Mes</th>
+                <th scope="col" class="num-col">Unidades</th>
+                <th scope="col" class="num-col">Ingresos netos</th>
+                <th scope="col" class="num-col">Costos var.</th>
+                <th scope="col" class="num-col">Costos fijos</th>
+                <th scope="col" class="num-col">Flujo operativo</th>
+                <th scope="col" class="num-col">Flujo acumulado</th>
+                <th scope="col" class="num-col muted-col">IVA neto (info)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-flujo-12m"></tbody>
+            <tfoot id="tfoot-flujo-12m"></tfoot>
+          </table>
+        </div>
+
+        <p class="formula-note">
+          <strong>Fórmulas aplicadas:</strong>
+          Tasa mensual equivalente <code>r_m = (1 + r_anual)^(1/12) − 1</code> ·
+          <code>VAN = −I₀ + Σ FC_t / (1 + r_m)^t</code> (t = 1..12) ·
+          <code>TIR</code> mensual tal que <code>VAN(r*) = 0</code> y <code>TIR anual equiv. = (1 + r*)^12 − 1</code>.
+          Evaluación simple a 12 meses sin valor terminal ni impuesto a la renta.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: ESCENARIOS -->
+    <section id="sec-escenarios" class="card section-block page-break-before" aria-labelledby="h-escenarios">
+      <div class="section-head">
+        <h2 id="h-escenarios">5. Análisis de escenarios (Pesimista / Base / Optimista)</h2>
+        <p>Ajusta los multiplicadores de sensibilidad (parámetros demostrativos editables) para evaluar cómo resiste tu negocio ante caídas de ventas o presiones de costos.</p>
+      </div>
+
+      <div id="config-escenarios-grid" class="scenarios-config-grid"></div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="sr-only">Comparación financiera de los escenarios Pesimista, Base y Optimista</caption>
+          <thead>
+            <tr>
+              <th scope="col">Escenario</th>
+              <th scope="col" class="num-col">Punto equilibrio</th>
+              <th scope="col" class="num-col">Ventas 12 m</th>
+              <th scope="col" class="num-col">Flujo op. 12 m</th>
+              <th scope="col" class="num-col">Acumulado M12</th>
+              <th scope="col" class="num-col">Payback</th>
+              <th scope="col" class="num-col">VAN (12 m)</th>
+              <th scope="col" class="num-col">TIR (mensual / EA)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-escenarios"></tbody>
+        </table>
+      </div>
+
+      <div id="chart-escenarios" class="chart-card"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Herramienta educativa. No es asesoría financiera.</strong> Los datos oficiales de presets tributarios y laborales corresponden al corte verificado indicado en cada perfil; revisa siempre la normativa vigente antes de tomar decisiones legales o tributarias.</p>
+      <p class="footer-credit">
+        Hecho por Bryan Román ·
+        <a href="https://www.linkedin.com/in/bryan-roman-ai" target="_blank" rel="noopener noreferrer">linkedin.com/in/bryan-roman-ai</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
